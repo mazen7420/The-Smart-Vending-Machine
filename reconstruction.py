@@ -1,14 +1,12 @@
 from DP_change import dp_change
 from greedy import greedy_change
 
-
 def reconstruct(amount, last_coin_used):
     coins = []
     while amount > 0:
         coins.append(last_coin_used[amount])
         amount -= last_coin_used[amount]
     return coins
-
 
 def counterexample(amount, coins):
     greedy_coins, left = greedy_change(amount, list(coins))
@@ -21,12 +19,11 @@ def counterexample(amount, coins):
     print("Coins:", list(coins), "| Amount:", amount)
     print("Greedy:", greedy_coins, "->", len(greedy_coins), "coins")
     print("DP:", dp_coins, "->", len(dp_coins), "coins")
-
+    
     if len(greedy_coins) > len(dp_coins):
         print("Greedy failed, it used more coins than DP")
     else:
         print("Both gave the same number of coins")
-
 
 if __name__ == "__main__":
     counterexample(275, {25: 5, 50: 5, 100: 5, 500: 5, 1000: 5, 2000: 5})
